@@ -1,0 +1,6 @@
+.env
+timing_log.csv
+.streamlit/secrets.toml
+__pycache__/
+Hackathon/
+TCS Hackathon/
