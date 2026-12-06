@@ -1,3 +1,4 @@
+
 <div align="center">
 
 # LogDecoder
@@ -84,17 +85,7 @@ Locally these are read from `.env`. On Streamlit Community Cloud they come from 
 
 ## Hosting (Streamlit Community Cloud)
 
-1. Go to [share.streamlit.io](https://share.streamlit.io) and sign in with GitHub.
-2. Click **Create app**, choose this repository, and set the main file to `app_v3.py`.
-3. Open **Advanced settings -> Secrets** and add:
-   ```toml
-   LLM_API_KEY = "your-gemini-api-key"
-   LLM_MODEL = "gemini-3.5-flash-lite"
-   APP_PASSWORD = "choose-an-access-code"
-   ```
-4. Click **Deploy**.
-
-Keep the API key in Secrets only, never in the repository. Set `APP_PASSWORD` on a public app so strangers cannot use up your API quota.
+**Live demo:** https://your-app-link.streamlit.app (access code: `Kannan@9496`)
 
 ## Project structure
 
