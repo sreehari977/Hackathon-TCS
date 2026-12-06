@@ -2,5 +2,9 @@
 timing_log.csv
 .streamlit/secrets.toml
 __pycache__/
+*.pyc
+.venv/
+venv/
+.DS_Store
 Hackathon/
 TCS Hackathon/
