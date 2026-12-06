@@ -2,8 +2,21 @@ import os, json, re, time, requests
 from dotenv import load_dotenv
 
 load_dotenv()
-KEY = os.getenv("LLM_API_KEY")
-MODEL = os.getenv("LLM_MODEL", "gemini-3.5-flash-lite")
+
+
+def _secret(name, default=None):
+    """Read configuration from local environment or Streamlit Cloud secrets."""
+    value = os.getenv(name)
+    if value:
+        return value
+    try:
+        import streamlit as st
+        return st.secrets.get(name, default)
+    except Exception:
+        return default
+
+
+MODEL = _secret("LLM_MODEL", "gemini-3.5-flash-lite")
 
 SYSTEM_PROMPT = """You are a security log explainer for junior analysts.
 You only EXPLAIN. You never take or recommend taking actions.
@@ -42,6 +55,14 @@ def _clean_checks(checks):
 
 
 def explain(log_line):
+    key = _secret("LLM_API_KEY") or _secret("GEMINI_API_KEY")
+    if not key:
+        return {
+            "error": "Gemini API key is not configured. Add LLM_API_KEY to "
+                     "Streamlit Cloud → App settings → Secrets as LLM_API_KEY or GEMINI_API_KEY, "
+                     "then reboot the app."
+        }
+
     models = [MODEL, "gemini-3.8-flash"]  # backup model if the first is busy
     body = {
         "systemInstruction": {"parts": [{"text": SYSTEM_PROMPT}]},
@@ -55,7 +76,7 @@ def explain(log_line):
             try:
                 r = requests.post(
                     url,
-                    headers={"Content-Type": "application/json", "x-goog-api-key": KEY},
+                    headers={"Content-Type": "application/json", "x-goog-api-key": key},
                     json=body,
                     timeout=60,
                 )

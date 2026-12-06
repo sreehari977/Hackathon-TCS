@@ -25,7 +25,7 @@ def _secret(name, default=None):
         return default
 
 
-KEY = _secret("LLM_API_KEY")
+KEY = _secret("LLM_API_KEY") or _secret("GEMINI_API_KEY")
 MODEL = _secret("LLM_MODEL", "gemini-3.5-flash-lite")
 
 SYSTEM_PROMPT = """You are a security log explainer for junior analysts.
@@ -98,6 +98,9 @@ def mask(line):
 
 
 def _call_model(user_text, temperature=0.2):
+    if not KEY:
+        return {"error": "Gemini API key is not configured. Add LLM_API_KEY or GEMINI_API_KEY "
+                         "to Streamlit Cloud → App settings → Secrets, then reboot the app."}
     body = {
         "systemInstruction": {"parts": [{"text": SYSTEM_PROMPT}]},
         "contents": [{"parts": [{"text": user_text}]}],
