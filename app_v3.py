@@ -24,7 +24,7 @@ with st.sidebar:
     st.header("LogDecoder")
     st.write("A plain-English security log explainer for junior analysts.")
     st.write("It only reads and advises. It never blocks, deletes or changes anything.")
-    st.caption("Team Hexaforge")
+    st.caption("Team HexaCore")
     st.caption("Use sample logs only. Do not paste real company data.")
     with st.expander("Recent analyses"):
         if not st.session_state["history"]:
