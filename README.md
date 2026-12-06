@@ -85,7 +85,7 @@ Locally these are read from `.env`. On Streamlit Community Cloud they come from 
 
 ## Hosting (Streamlit Community Cloud)
 
-**Live demo:** https://your-app-link.streamlit.app (access code: `Kannan@9496`)
+**Live demo:** https://hackathon-tcs-5yadtq4wrwkr5kapp3bg5b7.streamlit.app/ (access code: `Kannan@9496`)
 
 ## Project structure
 
